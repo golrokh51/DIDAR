@@ -1,0 +1,676 @@
+{
+  "id": "2026-belonging",
+  "total": 60,
+  "start": "2026-10-01",
+  "end": "2026-11-25",
+  "questions": {
+    "1": {
+      "title": {
+        "en": "Who participated?",
+        "fr": "Qui a participé ?",
+        "fa": "چه کسانی شرکت کردند؟"
+      },
+      "n": 58,
+      "multiple": true,
+      "items": [
+        {
+          "label": {
+            "en": "Immigrant",
+            "fr": "Personne immigrante",
+            "fa": "مهاجر"
+          },
+          "count": 25
+        },
+        {
+          "label": {
+            "en": "International student",
+            "fr": "Étudiant·e international·e",
+            "fa": "دانشجوی بین‌المللی"
+          },
+          "count": 24
+        },
+        {
+          "label": {
+            "en": "Member of an ethnocultural or diaspora community",
+            "fr": "Membre d’une communauté ethnoculturelle ou diasporique",
+            "fa": "عضو جامعه قومی‌ـ‌فرهنگی یا دیاسپورا"
+          },
+          "count": 13
+        },
+        {
+          "label": {
+            "en": "Community worker or volunteer",
+            "fr": "Intervenant·e communautaire ou bénévole",
+            "fa": "فعال اجتماعی یا داوطلب"
+          },
+          "count": 11
+        },
+        {
+          "label": {
+            "en": "Artist",
+            "fr": "Artiste",
+            "fa": "هنرمند"
+          },
+          "count": 11
+        },
+        {
+          "label": {
+            "en": "Student",
+            "fr": "Étudiant·e",
+            "fa": "دانشجو"
+          },
+          "count": 9
+        }
+      ],
+      "small_categories_omitted": true
+    },
+    "2": {
+      "title": {
+        "en": "Time living in Québec",
+        "fr": "Durée de résidence au Québec",
+        "fa": "مدت زندگی در کبک"
+      },
+      "n": 60,
+      "multiple": false,
+      "items": [
+        {
+          "label": {
+            "en": "1–3 years",
+            "fr": "1 à 3 ans",
+            "fa": "۱ تا ۳ سال"
+          },
+          "count": 18
+        },
+        {
+          "label": {
+            "en": "4–7 years",
+            "fr": "4 à 7 ans",
+            "fa": "۴ تا ۷ سال"
+          },
+          "count": 19
+        },
+        {
+          "label": {
+            "en": "More than 7 years",
+            "fr": "Plus de 7 ans",
+            "fa": "بیش از ۷ سال"
+          },
+          "count": 19
+        }
+      ],
+      "small_categories_omitted": true
+    },
+    "3": {
+      "title": {
+        "en": "Languages that make activities accessible",
+        "fr": "Langues facilitant l’accès aux activités",
+        "fa": "زبان‌های مناسب برای دسترسی به فعالیت‌ها"
+      },
+      "n": 60,
+      "multiple": true,
+      "items": [
+        {
+          "label": {
+            "en": "Persian (Iran)",
+            "fr": "Persan (Iran)",
+            "fa": "فارسی ایران"
+          },
+          "count": 49
+        },
+        {
+          "label": {
+            "en": "English",
+            "fr": "Anglais",
+            "fa": "انگلیسی"
+          },
+          "count": 47
+        },
+        {
+          "label": {
+            "en": "French",
+            "fr": "Français",
+            "fa": "فرانسه"
+          },
+          "count": 32
+        }
+      ],
+      "small_categories_omitted": true
+    },
+    "4": {
+      "title": {
+        "en": "Topics considered useful for community activities",
+        "fr": "Thèmes jugés utiles pour les activités communautaires",
+        "fa": "موضوعات مفید برای فعالیت‌های اجتماعی"
+      },
+      "n": 60,
+      "multiple": true,
+      "items": [
+        {
+          "label": {
+            "en": "Cultural adjustment after migration",
+            "fr": "Adaptation culturelle après la migration",
+            "fa": "سازگاری فرهنگی پس از مهاجرت"
+          },
+          "count": 38
+        },
+        {
+          "label": {
+            "en": "Belonging in Québec",
+            "fr": "Sentiment d’appartenance au Québec",
+            "fa": "احساس تعلق در کبک"
+          },
+          "count": 31
+        },
+        {
+          "label": {
+            "en": "Freedom of expression and respectful disagreement",
+            "fr": "Liberté d’expression et désaccord respectueux",
+            "fa": "آزادی بیان و اختلاف‌نظر محترمانه"
+          },
+          "count": 29
+        },
+        {
+          "label": {
+            "en": "Maintaining cultural identity after migration",
+            "fr": "Maintien de l’identité culturelle après la migration",
+            "fa": "حفظ هویت فرهنگی پس از مهاجرت"
+          },
+          "count": 28
+        },
+        {
+          "label": {
+            "en": "Social isolation and building community connections",
+            "fr": "Isolement social et création de liens communautaires",
+            "fa": "انزوای اجتماعی و ایجاد ارتباطات اجتماعی"
+          },
+          "count": 27
+        },
+        {
+          "label": {
+            "en": "Equality and equity",
+            "fr": "Égalité et équité",
+            "fa": "برابری و عدالت"
+          },
+          "count": 22
+        },
+        {
+          "label": {
+            "en": "Consent and personal boundaries",
+            "fr": "Consentement et limites personnelles",
+            "fa": "رضایت و مرزهای شخصی"
+          },
+          "count": 19
+        },
+        {
+          "label": {
+            "en": "Diversity and inclusion",
+            "fr": "Diversité et inclusion",
+            "fa": "تنوع و فراگیری"
+          },
+          "count": 18
+        },
+        {
+          "label": {
+            "en": "Gender equality",
+            "fr": "Égalité des genres",
+            "fa": "برابری جنسیتی"
+          },
+          "count": 16
+        },
+        {
+          "label": {
+            "en": "Discrimination and stereotypes",
+            "fr": "Discrimination et stéréotypes",
+            "fa": "تبعیض و کلیشه‌ها"
+          },
+          "count": 16
+        },
+        {
+          "label": {
+            "en": "Racism and racialization",
+            "fr": "Racisme et racialisation",
+            "fa": "نژادپرستی و نژادی‌سازی"
+          },
+          "count": 16
+        },
+        {
+          "label": {
+            "en": "Religious diversity and secularism",
+            "fr": "Diversité religieuse et laïcité",
+            "fa": "تنوع مذهبی و سکولاریسم"
+          },
+          "count": 15
+        },
+        {
+          "label": {
+            "en": "Inclusion within diaspora and ethnocultural communities",
+            "fr": "Inclusion au sein des communautés diasporiques et ethnoculturelles",
+            "fa": "فراگیری در جوامع دیاسپورا و قومی‌ـ‌فرهنگی"
+          },
+          "count": 15
+        },
+        {
+          "label": {
+            "en": "Sexual orientation and gender identity",
+            "fr": "Orientation sexuelle et identité de genre",
+            "fa": "گرایش جنسی و هویت جنسیتی"
+          },
+          "count": 10
+        },
+        {
+          "label": {
+            "en": "Changing gender roles",
+            "fr": "Évolution des rôles de genre",
+            "fa": "تغییر نقش‌های جنسیتی"
+          },
+          "count": 2
+        }
+      ],
+      "small_categories_omitted": false
+    },
+    "5": {
+      "title": {
+        "en": "Observed or experienced cultural misunderstandings after migration",
+        "fr": "Malentendus culturels vécus ou observés après la migration",
+        "fa": "سوءتفاهم‌های فرهنگی تجربه‌شده یا مشاهده‌شده پس از مهاجرت"
+      },
+      "n": 60,
+      "multiple": false,
+      "items": [
+        {
+          "label": {
+            "en": "Frequently",
+            "fr": "Fréquemment",
+            "fa": "به دفعات"
+          },
+          "count": 13
+        },
+        {
+          "label": {
+            "en": "Sometimes",
+            "fr": "Parfois",
+            "fa": "گاهی"
+          },
+          "count": 28
+        },
+        {
+          "label": {
+            "en": "Rarely",
+            "fr": "Rarement",
+            "fa": "به ندرت"
+          },
+          "count": 13
+        },
+        {
+          "label": {
+            "en": "Never",
+            "fr": "Jamais",
+            "fa": "هرگز"
+          },
+          "count": 3
+        },
+        {
+          "label": {
+            "en": "Prefer not to answer",
+            "fr": "Préfère ne pas répondre",
+            "fa": "ترجیح می‌دهم پاسخ ندهم"
+          },
+          "count": 3
+        }
+      ],
+      "small_categories_omitted": false
+    },
+    "6": {
+      "title": {
+        "en": "Barriers to belonging in Québec",
+        "fr": "Obstacles au sentiment d’appartenance au Québec",
+        "fa": "موانع احساس تعلق در کبک"
+      },
+      "n": 60,
+      "multiple": true,
+      "items": [
+        {
+          "label": {
+            "en": "Language barriers",
+            "fr": "Barrières linguistiques",
+            "fa": "موانع زبانی"
+          },
+          "count": 49
+        },
+        {
+          "label": {
+            "en": "Lack of social networks",
+            "fr": "Manque de réseaux sociaux",
+            "fa": "نداشتن شبکه اجتماعی"
+          },
+          "count": 43
+        },
+        {
+          "label": {
+            "en": "Financial difficulties",
+            "fr": "Difficultés financières",
+            "fa": "مشکلات مالی"
+          },
+          "count": 31
+        },
+        {
+          "label": {
+            "en": "Difficulty understanding institutions or services",
+            "fr": "Difficulté à comprendre les institutions ou services",
+            "fa": "دشواری در شناخت نهادها یا خدمات"
+          },
+          "count": 30
+        },
+        {
+          "label": {
+            "en": "Cultural differences",
+            "fr": "Différences culturelles",
+            "fa": "تفاوت‌های فرهنگی"
+          },
+          "count": 29
+        },
+        {
+          "label": {
+            "en": "Isolation from the wider society",
+            "fr": "Isolement de la société dans son ensemble",
+            "fa": "احساس انزوا از جامعه گسترده‌تر"
+          },
+          "count": 23
+        },
+        {
+          "label": {
+            "en": "Differences in social expectations",
+            "fr": "Différences dans les attentes sociales",
+            "fa": "تفاوت در انتظارات اجتماعی"
+          },
+          "count": 18
+        },
+        {
+          "label": {
+            "en": "Academic or employment challenges",
+            "fr": "Difficultés scolaires ou professionnelles",
+            "fa": "مشکلات تحصیلی یا شغلی"
+          },
+          "count": 17
+        },
+        {
+          "label": {
+            "en": "Discrimination or stereotypes",
+            "fr": "Discrimination ou stéréotypes",
+            "fa": "تبعیض یا کلیشه‌ها"
+          },
+          "count": 16
+        },
+        {
+          "label": {
+            "en": "Isolation or exclusion within one’s own cultural or diaspora community",
+            "fr": "Isolement ou exclusion au sein de sa communauté culturelle ou diasporique",
+            "fa": "انزوا یا طردشدگی در جامعه فرهنگی یا دیاسپورای خود"
+          },
+          "count": 13
+        },
+        {
+          "label": {
+            "en": "Gender-related expectations",
+            "fr": "Attentes liées au genre",
+            "fa": "انتظارات مرتبط با نقش‌های جنسیتی"
+          },
+          "count": 3
+        }
+      ],
+      "small_categories_omitted": false
+    },
+    "7": {
+      "title": {
+        "en": "Need for more respectful intercultural dialogue",
+        "fr": "Besoin de davantage de dialogue interculturel respectueux",
+        "fa": "نیاز به گفت‌وگوی بین‌فرهنگی محترمانه بیشتر"
+      },
+      "n": 59,
+      "multiple": false,
+      "items": [
+        {
+          "label": {
+            "en": "Strongly agree",
+            "fr": "Tout à fait d’accord",
+            "fa": "کاملاً موافقم"
+          },
+          "count": 19
+        },
+        {
+          "label": {
+            "en": "Agree",
+            "fr": "D’accord",
+            "fa": "موافقم"
+          },
+          "count": 32
+        },
+        {
+          "label": {
+            "en": "Neither agree nor disagree",
+            "fr": "Ni d’accord ni en désaccord",
+            "fa": "نه موافقم و نه مخالف"
+          },
+          "count": 7
+        },
+        {
+          "label": {
+            "en": "Disagree",
+            "fr": "En désaccord",
+            "fa": "مخالفم"
+          },
+          "count": 1
+        },
+        {
+          "label": {
+            "en": "Strongly disagree",
+            "fr": "Tout à fait en désaccord",
+            "fa": "کاملاً مخالفم"
+          },
+          "count": 0
+        }
+      ],
+      "small_categories_omitted": false
+    },
+    "8": {
+      "title": {
+        "en": "Interest in the proposed event combining workshops, dialogue, art and educational resources",
+        "fr": "Intérêt pour l’événement proposé : ateliers, dialogue, art et ressources éducatives",
+        "fa": "علاقه به برنامه پیشنهادی شامل کارگاه، گفت‌وگو، هنر و منابع آموزشی"
+      },
+      "n": 60,
+      "multiple": false,
+      "items": [
+        {
+          "label": {
+            "en": "Very interested",
+            "fr": "Très intéressé·e",
+            "fa": "بسیار علاقه‌مندم"
+          },
+          "count": 17
+        },
+        {
+          "label": {
+            "en": "Interested",
+            "fr": "Intéressé·e",
+            "fa": "علاقه‌مندم"
+          },
+          "count": 24
+        },
+        {
+          "label": {
+            "en": "Maybe",
+            "fr": "Peut-être",
+            "fa": "شاید"
+          },
+          "count": 15
+        },
+        {
+          "label": {
+            "en": "Not very interested",
+            "fr": "Peu intéressé·e",
+            "fa": "چندان علاقه‌مند نیستم"
+          },
+          "count": 3
+        },
+        {
+          "label": {
+            "en": "Not interested",
+            "fr": "Pas intéressé·e",
+            "fa": "علاقه‌مند نیستم"
+          },
+          "count": 1
+        }
+      ],
+      "small_categories_omitted": false
+    },
+    "9": {
+      "title": {
+        "en": "Activities that would encourage participation",
+        "fr": "Activités favorisant la participation",
+        "fa": "فعالیت‌های مشوق مشارکت"
+      },
+      "n": 60,
+      "multiple": true,
+      "items": [
+        {
+          "label": {
+            "en": "Community networking",
+            "fr": "Réseautage communautaire",
+            "fa": "شبکه‌سازی و آشنایی با افراد و سازمان‌های اجتماعی"
+          },
+          "count": 38
+        },
+        {
+          "label": {
+            "en": "Workshops",
+            "fr": "Ateliers",
+            "fa": "کارگاه‌های آموزشی"
+          },
+          "count": 36
+        },
+        {
+          "label": {
+            "en": "Small-group discussions",
+            "fr": "Discussions en petits groupes",
+            "fa": "گفت‌وگوهای گروهی کوچک"
+          },
+          "count": 34
+        },
+        {
+          "label": {
+            "en": "Art exhibitions",
+            "fr": "Expositions artistiques",
+            "fa": "نمایشگاه‌های هنری"
+          },
+          "count": 33
+        },
+        {
+          "label": {
+            "en": "Lived-experience storytelling",
+            "fr": "Récits d’expériences vécues",
+            "fa": "روایت تجربه‌های زیسته"
+          },
+          "count": 27
+        },
+        {
+          "label": {
+            "en": "Interactive activities",
+            "fr": "Activités interactives",
+            "fa": "فعالیت‌های تعاملی"
+          },
+          "count": 27
+        },
+        {
+          "label": {
+            "en": "Book and documentation exhibitions",
+            "fr": "Expositions de livres et de documentation",
+            "fa": "نمایشگاه کتاب و مستندات"
+          },
+          "count": 21
+        },
+        {
+          "label": {
+            "en": "Artist talks",
+            "fr": "Rencontres avec des artistes",
+            "fa": "گفت‌وگو با هنرمندان"
+          },
+          "count": 19
+        },
+        {
+          "label": {
+            "en": "Anonymous question box",
+            "fr": "Boîte à questions anonymes",
+            "fa": "امکان طرح سؤال به‌صورت ناشناس"
+          },
+          "count": 18
+        },
+        {
+          "label": {
+            "en": "Question-and-answer sessions",
+            "fr": "Séances de questions-réponses",
+            "fa": "جلسات پرسش و پاسخ"
+          },
+          "count": 14
+        }
+      ],
+      "small_categories_omitted": false
+    },
+    "11": {
+      "title": {
+        "en": "Difficulty discussing sensitive social topics in some cultural or diaspora communities",
+        "fr": "Difficulté d’aborder des sujets sociaux sensibles dans certaines communautés culturelles ou diasporiques",
+        "fa": "دشواری گفت‌وگو درباره موضوعات اجتماعی حساس در برخی جوامع فرهنگی یا دیاسپورا"
+      },
+      "n": 60,
+      "multiple": false,
+      "items": [
+        {
+          "label": {
+            "en": "Strongly agree",
+            "fr": "Tout à fait d’accord",
+            "fa": "کاملاً موافقم"
+          },
+          "count": 7
+        },
+        {
+          "label": {
+            "en": "Agree",
+            "fr": "D’accord",
+            "fa": "موافقم"
+          },
+          "count": 27
+        },
+        {
+          "label": {
+            "en": "Unsure",
+            "fr": "Incertain·e",
+            "fa": "مطمئن نیستم"
+          },
+          "count": 21
+        },
+        {
+          "label": {
+            "en": "Disagree",
+            "fr": "En désaccord",
+            "fa": "مخالفم"
+          },
+          "count": 4
+        },
+        {
+          "label": {
+            "en": "Strongly disagree",
+            "fr": "Tout à fait en désaccord",
+            "fa": "کاملاً مخالفم"
+          },
+          "count": 1
+        }
+      ],
+      "small_categories_omitted": false
+    }
+  },
+  "written": {
+    "10": 16,
+    "12": 12
+  }
+}
