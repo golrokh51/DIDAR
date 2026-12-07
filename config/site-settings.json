@@ -71,6 +71,10 @@
             "page": "voices"
           },
           {
+            "label": "Community Consultations",
+            "page": "consultations"
+          },
+          {
             "label": "Artists & Creative Initiatives",
             "page": "creators"
           },
@@ -142,6 +146,10 @@
             "page": "voices"
           },
           {
+            "label": "Consultations communautaires",
+            "page": "consultations"
+          },
+          {
             "label": "Artistes et initiatives créatives",
             "page": "creators"
           },
@@ -203,6 +211,10 @@
           {
             "label": "روایت‌های همراهی",
             "page": "voices"
+          },
+          {
+            "label": "نظرسنجی‌ها و مشورت‌های اجتماعی",
+            "page": "consultations"
           },
           {
             "label": "هنرمندان و ابتکارهای خلاق",
@@ -342,6 +354,16 @@
       "fr": "resources/",
       "en": "en/resources/",
       "fa": "fa/resources/"
+    },
+    "consultations": {
+      "en": "en/community-voices/consultations/",
+      "fr": "community-voices/consultations/",
+      "fa": "fa/community-voices/consultations/"
+    },
+    "consultation_2026_belonging": {
+      "en": "en/community-voices/consultations/2026-belonging/",
+      "fr": "community-voices/consultations/2026-belonging/",
+      "fa": "fa/community-voices/consultations/2026-belonging/"
     }
   },
   "languages": {

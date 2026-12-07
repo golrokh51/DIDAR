@@ -15,10 +15,28 @@ def prefix(lang):return '' if lang=='fr' else '/'+lang
 def url(lang,slug=''):return prefix(lang)+BASE+(slug+'/' if slug else '')
 def pct(n,d):return f'{100*n/d:.1f}%' if d else '—'
 def header(lang,slug):
- t=T[lang]; links=' '.join(f'<a href="{url(l,slug)}" lang="{l}"'+(' aria-current="page"' if l==lang else '')+f'>{label}</a>' for l,label in [('fr','FR'),('en','EN'),('fa','فارسی')]);return f'<a class="skip-link" href="#dc-main">{t["skip"]}</a><header class="site-header dc-header"><div class="container nav-wrap"><a class="brand" href="{prefix(lang)}/"><img class="brand-logo" src="/assets/logo.png" alt="DIDAR"><strong>DIDAR</strong></a><nav class="dc-toplinks" aria-label="DIDAR"><a href="{prefix(lang)}/">{t["home"]}</a><a href="{prefix(lang)}/community-voices/">{t["voices"]}</a><a href="{url(lang)}">{t["directory"]}</a><a href="{prefix(lang)}/#contact">{t["contact"]}</a>{links}</nav></div></header>'
+ # Use the central site settings for a complete static fallback. The shared
+ # site-shell script then renders the same navigation as on all other pages.
+ t=T[lang]; cfg=json.loads((ROOT/'config/site-settings.json').read_text(encoding='utf-8'))
+ settings=cfg['languages'][lang]; current='consultation_2026_belonging' if slug=='2026-belonging' else 'consultations' if not slug else None
+ def site_link(path):return '/'+path.lstrip('/')
+ def navlink(item):
+  key=item['page']; dest=cfg['pages'][key].get(lang,settings['home'])
+  active=' aria-current="page"' if key==current else ''
+  return f'<a href="{e(site_link(dest),quote=True)}"{active}>{e(item["label"])}</a>'
+ desktop=[]; mobile=[]
+ for item in cfg['navigation'][lang]:
+  if 'children' in item:
+   children=''.join(navlink(child) for child in item['children'])
+   desktop.append(f'<details class="nav-dropdown"><summary>{e(item["label"])} <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown-menu">{children}</div></details>')
+   mobile.append(f'<span class="mobile-nav-heading">{e(item["label"])}</span>{children}')
+  else:
+   link=navlink(item); desktop.append(link); mobile.append(link)
+ links=' '.join(f'<a href="{url(l,slug)}" lang="{l}"'+(' aria-current="page"' if l==lang else '')+f'>{e(cfg["languages"][l]["label"])}</a>' for l in ('fr','en','fa'))
+ return f'<a class="skip-link" href="#dc-main">{e(t["skip"])}</a><header class="site-header"><div class="container nav-wrap"><a class="brand" href="{e(site_link(settings["home"]))}" aria-label="{e(t["home"])}"><img class="brand-logo" src="{e(site_link(cfg["organization"]["logo"]))}" alt="DIDAR"><strong>DIDAR</strong></a><div class="nav-area"><nav class="languages" aria-label="{e(settings["switch_label"])}">{links}</nav><nav class="main-nav" aria-label="{e(settings["nav_label"])}">{"".join(desktop)}</nav><details class="mobile-navigation"><summary>{e(settings["menu"])}</summary><nav aria-label="{e(settings["mobile_label"])}">{"".join(mobile)}</nav></details></div></div></header>'
 def page(lang,slug,title,body):
  direction='rtl' if lang=='fa' else 'ltr';local='/persian-enhancements.css' if lang=='fa' else '/assets/localized-experience.css'; extra='<link rel="stylesheet" href="/assets/english-site.css">' if lang=='en' else '';alts=''.join(f'<link rel="alternate" hreflang="{l}" href="https://didar-mtl.ca{url(l,slug)}">' for l in LANGS)
- return f'<!doctype html>\n<html lang="{lang}" dir="{direction}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | DIDAR</title><meta name="description" content="{e(T[lang]["intro"])}"><link rel="canonical" href="https://didar-mtl.ca{url(lang,slug)}">{alts}<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="{local}">{extra}<link rel="stylesheet" href="/assets/didar-allies-footer.css"><link rel="stylesheet" href="/assets/consultations.css"></head><body>{header(lang,slug)}<main id="dc-main" class="dc-main">{body}</main><footer id="didar-site-footer"><span id="year" hidden></span><p class="dc-footer-local">DIDAR · Montréal · <a href="mailto:contact@didar-mtl.ca">contact@didar-mtl.ca</a></p></footer><script defer src="/assets/didar-allies-footer.js"></script></body></html>\n'
+ return f'<!doctype html>\n<html lang="{lang}" dir="{direction}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | DIDAR</title><meta name="description" content="{e(T[lang]["intro"])}"><link rel="canonical" href="https://didar-mtl.ca{url(lang,slug)}">{alts}<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="{local}">{extra}<link rel="stylesheet" href="/assets/didar-allies-footer.css"><link rel="stylesheet" href="/assets/consultations.css"></head><body>{header(lang,slug)}<main id="dc-main" class="dc-main">{body}</main><footer id="didar-site-footer"><span id="year" hidden></span><p class="dc-footer-local">DIDAR · Montréal · <a href="mailto:contact@didar-mtl.ca">contact@didar-mtl.ca</a></p></footer><script defer src="/assets/didar-public-csv.js"></script><script defer src="/assets/didar-allies-footer.js"></script></body></html>\n'
 def chart(lang,q,data):
  t=T[lang];d=data['n']; bars=[]; rows=[]
  for item in data['items']:
