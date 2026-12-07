@@ -75,11 +75,11 @@
       "items": [
         {
           "label": {
-            "en": "1–3 years",
-            "fr": "1 à 3 ans",
-            "fa": "۱ تا ۳ سال"
+            "en": "Less than 4 years",
+            "fr": "Moins de 4 ans",
+            "fa": "کمتر از ۴ سال"
           },
-          "count": 18
+          "count": 19
         },
         {
           "label": {
@@ -96,9 +96,17 @@
             "fa": "بیش از ۷ سال"
           },
           "count": 19
+        },
+        {
+          "label": {
+            "en": "Not disclosed / other",
+            "fr": "Non précisé / autre",
+            "fa": "اعلام نشده / سایر"
+          },
+          "count": 3
         }
       ],
-      "small_categories_omitted": true
+      "small_categories_omitted": false
     },
     "3": {
       "title": {
@@ -134,7 +142,14 @@
           "count": 32
         }
       ],
-      "small_categories_omitted": true
+      "small_categories_omitted": true,
+      "selection_total": 134,
+      "other_selections": 6,
+      "breadth": [
+        7,
+        37,
+        16
+      ]
     },
     "4": {
       "title": {
