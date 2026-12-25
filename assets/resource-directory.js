@@ -1,247 +1,68 @@
-/* DIDAR public directory: audience-aware filters for university and community resources. */
-(() => {
-  'use strict';
-  const here = document.currentScript;
-  const root = new URL('../', here ? here.src : document.baseURI).href;
-  const language = ['en', 'fr', 'fa'].includes(document.documentElement.lang) ? document.documentElement.lang : 'fr';
-  const CSV = window.DIDARPublicCSV;
-  const main = document.getElementById('resource-directory');
-  if (!main) return;
-  const text = {
-    fr: {
-      newcomers: 'Personnes nouvellement arrivées', students: 'Étudiant·es internationaux·ales',
-      all: 'Toutes les catégories', allUniversities: 'Toutes les universités', search: 'Rechercher une ressource',
-      university: 'Université', category: 'Type de service', claimant: 'Admissibilité des personnes demandant l’asile',
-      claimantAll: 'Toutes les situations', claimantYes: 'Service indiqué comme accessible',
-      claimantConditional: 'Sous conditions', claimantUnknown: 'À confirmer',
-      results: n => `${n} ressource${n === 1 ? '' : 's'}`, reset: 'Réinitialiser les filtres',
-      universityType: 'Service universitaire', communityType: 'Organisme ou ressource communautaire',
-      link: 'Consulter le site officiel', source: 'Source de référence', telephone: 'Téléphone',
-      eligibleStudents: 'Accès des étudiants internationaux', eligibleClaimants: 'Accès des demandeurs d’asile',
-      yes: 'Indiqué comme accessible', no: 'Indiqué comme non admissible', conditional: 'Selon conditions', unknown: 'À confirmer',
-      details: 'Conditions et notes de la fiche (en français)', noResults: 'Aucune ressource ne correspond aux filtres.',
-      loadError: 'Le répertoire est temporairement indisponible. Veuillez réessayer plus tard.',
-      warning: 'Les conditions d’accès varient selon le statut migratoire, le programme et la situation personnelle. Vérifiez directement auprès de l’organisme avant de vous déplacer.',
-      working: 'Fiche issue du répertoire de travail DIDAR (novembre 2026) — informations à reconfirmer.',
-      universityNote: 'Point d’entrée officiel; les services spécifiques et l’admissibilité doivent être confirmés.',
-      clear: 'Effacer la recherche', organization: 'Organisme', offCampus: 'Hors campus', campus: 'Université',
-      relevance: 'Les organismes communautaires sont indépendants de votre université.',
-    },
-    en: {
-      newcomers: 'Newcomers', students: 'International students', all: 'All service types',
-      allUniversities: 'All universities', search: 'Search resources', university: 'University', category: 'Type of support',
-      claimant: 'Asylum seeker eligibility', claimantAll: 'All eligibility statuses',
-      claimantYes: 'Listed as accessible', claimantConditional: 'Conditions apply', claimantUnknown: 'To be confirmed',
-      results: n => `${n} resource${n === 1 ? '' : 's'}`, reset: 'Reset filters',
-      universityType: 'University service', communityType: 'Community organization or resource',
-      link: 'Visit official website', source: 'Supporting source', telephone: 'Phone',
-      eligibleStudents: 'International student eligibility', eligibleClaimants: 'Asylum seeker eligibility',
-      yes: 'Listed as accessible', no: 'Listed as not eligible', conditional: 'Conditions apply', unknown: 'Not yet confirmed',
-      details: 'Eligibility and service notes (original French)', noResults: 'No resources match these filters.',
-      loadError: 'The directory is temporarily unavailable. Please try again later.',
-      warning: 'Eligibility depends on immigration status, program rules and personal circumstances. Confirm with the organization before visiting.',
-      working: 'From DIDAR’s working resource list (November 2026) — details require reconfirmation.',
-      universityNote: 'Official entry point; specific services and eligibility must be confirmed.',
-      clear: 'Clear search', organization: 'Organization', offCampus: 'Off-campus', campus: 'University',
-      relevance: 'Community organizations are independent from the selected university.',
-    },
-    fa: {
-      newcomers: 'تازه‌واردان', students: 'دانشجویان بین‌المللی', all: 'همهٔ زمینه‌های خدمات',
-      allUniversities: 'همهٔ دانشگاه‌ها', search: 'جست‌وجوی منابع', university: 'دانشگاه', category: 'نوع خدمات',
-      claimant: 'شرایط استفادهٔ پناهجویان', claimantAll: 'همهٔ وضعیت‌ها', claimantYes: 'امکان استفاده ذکر شده',
-      claimantConditional: 'دارای شرایط', claimantUnknown: 'نیازمند بررسی',
-      results: n => `${n} منبع`, reset: 'پاک‌کردن فیلترها',
-      universityType: 'خدمات دانشگاهی', communityType: 'سازمان یا منبع اجتماعی',
-      link: 'وب‌سایت رسمی', source: 'منبع اطلاعات', telephone: 'تلفن',
-      eligibleStudents: 'شرایط دانشجویان بین‌المللی', eligibleClaimants: 'شرایط پناهجویان',
-      yes: 'امکان استفاده ذکر شده', no: 'عدم واجد شرایط بودن ذکر شده', conditional: 'با شرایط خاص', unknown: 'نیازمند بررسی',
-      details: 'شرایط و توضیحات پرونده (متن اصلی فرانسوی)', noResults: 'منبعی با این فیلترها پیدا نشد.',
-      loadError: 'فهرست منابع موقتاً در دسترس نیست. لطفاً دوباره تلاش کنید.',
-      warning: 'شرایط استفاده به وضعیت مهاجرتی، برنامه و شرایط شخصی بستگی دارد. پیش از مراجعه مستقیماً با سازمان مربوطه تماس بگیرید.',
-      working: 'برگرفته از فهرست کاری دیدار (نوامبر ۲۰۲۶)؛ اطلاعات نیازمند بازبینی است.',
-      universityNote: 'درگاه رسمی دانشگاه؛ خدمات و شرایط استفاده باید بررسی شوند.',
-      clear: 'پاک‌کردن جست‌وجو', organization: 'سازمان', offCampus: 'خارج از دانشگاه', campus: 'دانشگاه',
-      relevance: 'سازمان‌های اجتماعی مستقل از دانشگاه انتخاب‌شده هستند.',
-    }
-  }[language];
-  const categories = {
-    settlement: ['Accueil et intégration', 'Settlement & integration', 'پذیرش و سازگاری'],
-    immigration: ['Immigration et asile', 'Immigration & asylum', 'مهاجرت و پناهندگی'],
-    legal: ['Aide juridique et droits', 'Legal help & rights', 'کمک حقوقی و حقوق فردی'],
-    housing: ['Logement et besoins essentiels', 'Housing & essential needs', 'مسکن و نیازهای ضروری'],
-    financial: ['Financement et bourses', 'Financial aid & scholarships', 'کمک مالی و بورسیه'],
-    health: ['Santé et soutien psychosocial', 'Health & psychosocial support', 'سلامت و حمایت روانی'],
-    safety: ['Sécurité et violences', 'Safety & violence support', 'امنیت و حمایت در برابر خشونت'],
-    academic: ['Réussite et vie universitaires', 'University & academic support', 'پشتیبانی تحصیلی و دانشگاهی'],
-    language: ['Francisation et langues', 'French and language learning', 'آموزش فرانسه و زبان'],
-    employment: ['Emploi et formation', 'Employment & training', 'اشتغال و آموزش حرفه‌ای'],
-    community: ['Communauté et inclusion', 'Community & inclusion', 'جامعه و مشارکت'],
-    women: ['Centres de femmes', "Women's centres", 'مراکز زنان'],
-    lgbtq: ['Ressources LGBTQIA+', 'LGBTQIA+ resources', 'منابع ویژهٔ LGBTQIA+'],
-    digital: ['Soutien numérique', 'Digital support', 'پشتیبانی دیجیتال'],
-  };
-  const catIndex = {fr:0,en:1,fa:2}[language];
-  const $ = s => document.querySelector(s);
-  const make = (tag, cls, str) => {
-    const n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (str !== undefined) n.textContent = str;
-    return n;
-  };
-  const validUrl = str => CSV && CSV.https ? CSV.https(str) : '';
-  const params = new URLSearchParams(location.search);
-  const state = {
-    audience: params.get('audience') === 'students' ? 'students' : 'newcomers',
-    university: params.get('university') || '',
-    category: params.get('category') || '',
-    claimant: params.get('claimant') || '',
-    search: params.get('q') || '',
-  };
-  let records = [];
-  const audienceBtns = [...document.querySelectorAll('[data-resource-audience]')];
-  const universitySelect = $('#rd-university');
-  const universityWrap = $('#rd-university-wrap');
-  const categorySelect = $('#rd-category');
-  const claimantSelect = $('#rd-claimant');
-  const claimantWrap = $('#rd-claimant-wrap');
-  const searchInput = $('#rd-search');
-  const resetBtn = $('#rd-reset');
-  const count = $('#rd-count');
-  const results = $('#rd-results');
-  const notice = $('#rd-notice');
-  const langValue = (r, stem) => r[`${stem}_${language}`] || r[`${stem}_fr`] || r[`${stem}_en`] || r.name || '';
-  const categoryIds = r => (r.categories || '').split('|').map(s => s.trim()).filter(Boolean);
-  const isStudentEligible = r => r.student_eligibility !== 'no';
-  const labelEligibility = code => text[['yes','no','conditional','unknown'].includes(code) ? code : 'unknown'];
-
-  function setup() {
-    Object.keys(categories).forEach(id => {
-      const opt = make('option', '', categories[id][catIndex]); opt.value = id; categorySelect.append(opt);
-    });
-    [...new Set(records.filter(r => r.organization_type === 'university').map(r => r.university).filter(Boolean))].sort().forEach(name => {
-      const opt = make('option', '', name); opt.value = name; universitySelect.append(opt);
-    });
-    if (![...categorySelect.options].some(x => x.value === state.category)) state.category = '';
-    if (![...universitySelect.options].some(x => x.value === state.university)) state.university = '';
-    if (!['','yes','conditional','unknown'].includes(state.claimant)) state.claimant = '';
-    categorySelect.value = state.category;
-    universitySelect.value = state.university;
-    claimantSelect.value = state.claimant;
-    searchInput.value = state.search;
-    for(const button of audienceBtns) button.addEventListener('click', () => {
-      state.audience = button.dataset.resourceAudience;
-      if (state.audience === 'newcomers') state.university = '';
-      else state.claimant = '';
-      draw();
-    });
-    categorySelect.addEventListener('change', () => {state.category = categorySelect.value;draw();});
-    universitySelect.addEventListener('change', () => {state.university = universitySelect.value;draw();});
-    claimantSelect.addEventListener('change', () => {state.claimant = claimantSelect.value;draw();});
-    searchInput.addEventListener('input', () => {state.search = searchInput.value.trim();draw();});
-    resetBtn.addEventListener('click', () => {
-      state.university = '';state.category = '';state.claimant = '';state.search = '';
-      universitySelect.value = '';categorySelect.value = '';claimantSelect.value = '';searchInput.value = '';
-      draw();
-    });
-  }
-  function filtered() {
-    const q = state.search.trim().toLocaleLowerCase();
-    return records.filter(r => {
-      if (r.published.toLowerCase() !== 'yes') return false;
-      if (state.audience === 'newcomers') {
-        if (r.organization_type !== 'community') return false;
-        if (state.claimant && r.asylum_eligibility !== state.claimant) return false;
-      } else {
-        if (r.organization_type === 'community' && !isStudentEligible(r)) return false;
-        if (r.organization_type === 'university' && state.university && r.university !== state.university) return false;
-      }
-      if (state.category && !categoryIds(r).includes(state.category)) return false;
-      if(q && ![r.name, r.university, r.name_fr, r.name_en, r.name_fa,
-        r.description_fr,r.description_en,r.description_fa,r.original_category_fr,r.source_note_fr]
-        .join(' ').toLocaleLowerCase().includes(q)) return false;
-      return true;
-    }).sort((a,b) => {
-      if (state.audience === 'students' && a.organization_type !== b.organization_type)
-        return a.organization_type === 'university' ? -1 : 1;
-      return String(a.name || '').localeCompare(String(b.name || ''), language);
-    });
-  }
-  function badge(cls, value) {return make('span', 'rd-badge ' + cls, value);}
-  function card(r) {
-    const article=make('article','rd-card');
-    const head=make('div','rd-card-head');
-    head.append(badge('rd-badge-type',r.organization_type==='university' ? text.universityType : text.communityType));
-    if(r.university)head.append(badge('rd-badge-university',r.university));
-    article.append(head);
-    const h=make('h3','rd-card-title',langValue(r,'name')); h.dir='auto';article.append(h);
-    const description=make('p','rd-card-desc',langValue(r,'description'));description.dir='auto';article.append(description);
-    const chips=make('div','rd-chips');
-    categoryIds(r).slice(0,3).forEach(id=>{if(categories[id])chips.append(badge('rd-badge-category',categories[id][catIndex]));});
-    article.append(chips);
-    if(r.organization_type==='community') {
-      const elig=make('dl','rd-elig');
-      const dt=make('dt','',text.eligibleStudents), dd=make('dd','',labelEligibility(r.student_eligibility));
-      const dt2=make('dt','',text.eligibleClaimants), dd2=make('dd','',labelEligibility(r.asylum_eligibility));
-      elig.append(dt,dd,dt2,dd2);article.append(elig);
-    }
-    const actions=make('div','rd-card-actions');
-    const target=validUrl(r.website_url);
-    if(target){const a=make('a','rd-visit',text.link);a.href=target;a.target='_blank';a.rel='noopener noreferrer';actions.append(a);}
-    if(r.contact){
-      const phone=r.contact.trim();const strong=make('span','rd-contact',text.telephone+': ');
-      const digits=phone.replace(/[^\d+]/g,'');
-      if(/^\+?\d{8,15}$/.test(digits)){
-        const a=make('a','',phone);a.href='tel:'+digits;strong.append(a);
-      } else strong.append(document.createTextNode(phone));
-      actions.append(strong);
-    }
-    article.append(actions);
-    const note=make('p','rd-source-note',r.organization_type === 'community'?text.working:text.universityNote);
-    article.append(note);
-    const hasDetails=Boolean(r.original_eligibility_student_fr||r.original_eligibility_asylum_fr||r.cost_note_fr||r.source_note_fr);
-    if(hasDetails){
-      const details=make('details','rd-details');details.append(make('summary','',text.details));
-      const ul=make('ul');
-      for(const [label,val] of [[text.eligibleStudents,r.original_eligibility_student_fr],
-        [text.eligibleClaimants,r.original_eligibility_asylum_fr],['Coût / admissibilité',r.cost_note_fr],['Services principaux',r.source_note_fr]]) {
-        if(val){const li=make('li');li.append(make('strong','',label+': '),document.createTextNode(val));li.dir='auto';ul.append(li);}
-      }
-      details.append(ul);article.append(details);
-    }
-    if(validUrl(r.verification_url)&&r.verification_url!==r.website_url){
-      const evidence=make('a','rd-evidence',text.source);evidence.href=validUrl(r.verification_url);evidence.target='_blank';evidence.rel='noopener noreferrer';article.append(evidence);
-    }
-    return article;
-  }
-  function draw() {
-    const isStudents=state.audience==='students';
-    for(const btn of audienceBtns) {
-      const selected=btn.dataset.resourceAudience===state.audience;
-      btn.setAttribute('aria-pressed',String(selected));
-      btn.classList.toggle('is-selected',selected);
-    }
-    universityWrap.hidden=!isStudents;
-    claimantWrap.hidden=isStudents;
-    notice.textContent=(isStudents ? text.relevance + ' ' : '') + text.warning;
-    const matched=filtered();
-    count.textContent=text.results(matched.length);
-    results.replaceChildren(...(matched.length ? matched.map(card) : [make('p','rd-empty',text.noResults)]));
-    const params=new URLSearchParams();
-    params.set('audience',state.audience);
-    if(state.category)params.set('category',state.category);
-    if(isStudents && state.university)params.set('university',state.university);
-    if(!isStudents && state.claimant)params.set('claimant',state.claimant);
-    if(state.search)params.set('q',state.search);
-    history.replaceState(null,'',location.pathname+'?'+params.toString()+location.hash);
-  }
-  (async()=>{
-    try {
-      if(!CSV || !CSV.load)throw Error('Shared DIDAR CSV parser is unavailable');
-      records=await CSV.load(root,'config/resource-directory-source.json','data/didar-resources.csv');
-      setup();draw();
-    } catch(e) {
-      console.error('Resource directory unavailable',e);
-      count.textContent=''; results.replaceChildren(make('p','rd-empty',text.loadError));
-    }
-  })();
+/* DIDAR resource finder: public CSV data, no personal information collected. */
+(()=>{
+"use strict";
+const translations={"en": {"title": "Find support in Montréal", "eyebrow": "DIDAR · COMMUNITY RESOURCE GUIDE", "intro": "Find community organizations and university services based on your situation and what you need help with.", "skip": "Skip to main content", "home": "Home", "audience": "1. What is your situation?", "need": "2. What do you need help with?", "selectuni": "Select your university", "search": "Search resources", "searchph": "Organization, service or keyword", "eligibility": "Eligibility", "allstatus": "All eligibility statuses", "yes": "Listed as accessible", "conditional": "Conditions apply", "unknown": "To be confirmed", "no": "Listed as not eligible", "allcat": "All needs", "alluni": "All universities", "newcomers": "Newcomer or immigrant", "students": "International student", "claimants": "Asylum seeker", "all": "Browse all resources", "reset": "Reset filters", "count": "resources", "university": "University", "community": "Community organization or resource", "results": "Matching resources", "campus": "University services", "offcampus": "Community resources", "warning": "Eligibility varies by program and personal situation. Confirm directly with the provider.", "noresults": "No resources match these filters. Try another category or reset the filters.", "loaderror": "The directory could not be loaded. Please try again later.", "details": "Eligibility and additional information", "site": "Visit website", "source": "Supporting source", "phone": "Phone", "email": "Email", "area": "Area", "target": "Who is it for?", "cost": "Cost / conditions", "studentelig": "International student eligibility", "asylumelig": "Asylum seeker eligibility", "notes": "Service notes", "period": "Source period", "french": "Original French information", "original": "Original information", "help": "Still looking for support?", "helptxt": "If you need help finding information or navigating digital services, contact DIDAR for community orientation.", "contact": "Contact DIDAR", "disclaimer": "DIDAR shares public information and does not provide legal, medical or regulated professional advice. For emergencies, call 911.", "loading": "Loading resources…", "more": "More categories", "less": "Fewer categories", "unifoot": "Community resources remain visible when you select a university.", "audnote": "Choose a situation to find relevant services.", "allnote": "Explore all university and community services; eligibility varies.", "claimantnote": "Services listed as accessible, conditional or unconfirmed for asylum seekers are shown.", "studentnote": "University services and potentially accessible community resources are shown.", "newnote": "Community organizations are shown; confirm individual program eligibility.", "filters": "Search and filters", "showmore": "Show more results"}, "fr": {"title": "Trouver du soutien à Montréal", "eyebrow": "DIDAR · GUIDE DE RESSOURCES", "intro": "Trouvez des organismes communautaires et des services universitaires selon votre situation et vos besoins.", "skip": "Aller au contenu principal", "home": "Accueil", "audience": "1. Quelle est votre situation ?", "need": "2. De quel soutien avez-vous besoin ?", "selectuni": "Choisissez votre université", "search": "Rechercher une ressource", "searchph": "Organisme, service ou mot-clé", "eligibility": "Admissibilité", "allstatus": "Toutes les situations", "yes": "Indiqué comme accessible", "conditional": "Sous conditions", "unknown": "À confirmer", "no": "Indiqué comme non admissible", "allcat": "Tous les besoins", "alluni": "Toutes les universités", "newcomers": "Personne nouvellement arrivée ou immigrante", "students": "Étudiant·e international·e", "claimants": "Personne demandant l’asile", "all": "Toutes les ressources", "reset": "Réinitialiser les filtres", "count": "ressources", "university": "Université", "community": "Organisme ou ressource communautaire", "results": "Ressources correspondantes", "campus": "Services universitaires", "offcampus": "Ressources communautaires", "warning": "Les conditions varient selon le programme et la situation personnelle. Confirmez directement auprès de l’organisme.", "noresults": "Aucune ressource ne correspond aux filtres. Essayez une autre catégorie ou réinitialisez les filtres.", "loaderror": "Le répertoire est indisponible. Veuillez réessayer plus tard.", "details": "Admissibilité et informations complémentaires", "site": "Consulter le site", "source": "Source de référence", "phone": "Téléphone", "email": "Courriel", "area": "Secteur", "target": "Public visé", "cost": "Coût / conditions", "studentelig": "Admissibilité des étudiant·es internationaux·ales", "asylumelig": "Admissibilité des personnes demandant l’asile", "notes": "Notes sur les services", "period": "Période de référence", "french": "Informations originales en français", "original": "Informations originales", "help": "Vous cherchez encore du soutien ?", "helptxt": "Pour trouver de l’information ou vous orienter dans les services numériques, contactez DIDAR.", "contact": "Contacter DIDAR", "disclaimer": "DIDAR partage des informations publiques et ne fournit pas de conseils juridiques, médicaux ou professionnels réglementés. En cas d’urgence, composez le 911.", "loading": "Chargement des ressources…", "more": "Plus de catégories", "less": "Moins de catégories", "unifoot": "Les ressources communautaires restent visibles lorsque vous choisissez une université.", "audnote": "Choisissez votre situation pour trouver les services pertinents.", "allnote": "Explorez tous les services universitaires et communautaires; l’admissibilité varie.", "claimantnote": "Les services indiqués comme accessibles, conditionnels ou à confirmer pour les personnes demandant l’asile sont affichés.", "studentnote": "Les services universitaires et les ressources communautaires potentiellement accessibles sont affichés.", "newnote": "Les organismes communautaires sont affichés; confirmez les conditions propres à chaque programme.", "filters": "Recherche et filtres", "showmore": "Afficher plus de résultats"}, "fa": {"title": "پیدا کردن خدمات حمایتی در مونترآل", "eyebrow": "دیدار · راهنمای منابع اجتماعی", "intro": "سازمان‌های اجتماعی و خدمات دانشگاهی را بر اساس وضعیت و نیاز خود پیدا کنید.", "skip": "رفتن به محتوای اصلی", "home": "خانه", "audience": "۱. وضعیت شما چیست؟", "need": "۲. به چه کمکی نیاز دارید؟", "selectuni": "دانشگاه خود را انتخاب کنید", "search": "جست‌وجوی منابع", "searchph": "نام سازمان، خدمت یا واژهٔ کلیدی", "eligibility": "شرایط استفاده", "allstatus": "همهٔ وضعیت‌ها", "yes": "امکان استفاده ذکر شده", "conditional": "با شرایط خاص", "unknown": "نیازمند بررسی", "no": "عدم امکان استفاده ذکر شده", "allcat": "همهٔ نیازها", "alluni": "همهٔ دانشگاه‌ها", "newcomers": "تازه‌وارد یا مهاجر", "students": "دانشجوی بین‌المللی", "claimants": "پناهجو", "all": "همهٔ منابع", "reset": "پاک‌کردن فیلترها", "count": "منبع", "university": "دانشگاه", "community": "سازمان یا منبع اجتماعی", "results": "منابع متناسب با نیاز شما", "campus": "خدمات دانشگاهی", "offcampus": "منابع اجتماعی", "warning": "شرایط استفاده به برنامه و وضعیت فردی بستگی دارد. مستقیماً از سازمان مربوطه بپرسید.", "noresults": "منبعی با این فیلترها پیدا نشد. دستهٔ دیگری را انتخاب کنید یا فیلترها را پاک کنید.", "loaderror": "فهرست منابع در دسترس نیست. بعداً دوباره تلاش کنید.", "details": "شرایط استفاده و اطلاعات بیشتر", "site": "مشاهدهٔ وب‌سایت", "source": "منبع اطلاعات", "phone": "تلفن", "email": "ایمیل", "area": "منطقه", "target": "مخاطبان خدمات", "cost": "هزینه و شرایط", "studentelig": "شرایط دانشجویان بین‌المللی", "asylumelig": "شرایط پناهجویان", "notes": "توضیحات خدمات", "period": "دورهٔ مرجع اطلاعات", "french": "اطلاعات اصلی به زبان فرانسه", "original": "اطلاعات اصلی", "help": "هنوز به دنبال کمک هستید؟", "helptxt": "اگر برای یافتن اطلاعات یا استفاده از خدمات دیجیتال به راهنمایی نیاز دارید، با دیدار تماس بگیرید.", "contact": "تماس با دیدار", "disclaimer": "دیدار اطلاعات عمومی ارائه می‌کند و جایگزین خدمات حقوقی، پزشکی یا تخصصی مجوزدار نیست. در شرایط اضطراری با ۹۱۱ تماس بگیرید.", "loading": "در حال بارگذاری منابع…", "more": "دسته‌های بیشتر", "less": "دسته‌های کمتر", "unifoot": "با انتخاب دانشگاه، منابع اجتماعی همچنان نمایش داده می‌شوند.", "audnote": "وضعیت خود را برای یافتن خدمات مرتبط انتخاب کنید.", "allnote": "همهٔ خدمات اجتماعی و دانشگاهی را ببینید؛ شرایط استفاده متفاوت است.", "claimantnote": "خدمات قابل استفاده، مشروط یا نیازمند بررسی برای پناهجویان نمایش داده می‌شوند.", "studentnote": "خدمات دانشگاهی و منابع اجتماعی بالقوه قابل استفاده نمایش داده می‌شوند.", "newnote": "سازمان‌های اجتماعی نمایش داده می‌شوند؛ شرایط هر برنامه را بررسی کنید.", "filters": "جست‌وجو و فیلترها", "showmore": "نمایش منابع بیشتر"}};
+const lang=['fr','en','fa'].includes(document.documentElement.lang)?document.documentElement.lang:'fr', t=translations[lang];
+const root=new URL('../',document.currentScript.src).href, CSV=window.DIDARPublicCSV, mount=document.getElementById('rf-interface');
+if(!mount)return;
+const el=(tag,cls='',txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+const add=(parent,...nodes)=>{parent.append(...nodes);return parent;};
+const button=(txt,cls,fn)=>{const b=el('button',cls,txt);b.type='button';b.addEventListener('click',fn);return b;};
+const link=(txt,href,cls='')=>{const a=el('a',cls,txt);a.href=href;if(href.startsWith('https:')){a.target='_blank';a.rel='noopener noreferrer';}return a;};
+const localized=(r,k)=>r[k+'_'+lang]||r[k+'_fr']||r[k+'_en']||r[k]||'';
+const normalize=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ').toLocaleLowerCase();
+const codes=r=>[...new Set((r.categories||'').split('|').map(x=>x.trim()).filter(Boolean))];
+const status=s=>['yes','no','conditional','unknown'].includes(s)?s:'unknown';
+const params=new URLSearchParams(location.search);
+const state={audience:['newcomers','students','claimants','all'].includes(params.get('audience'))?params.get('audience'):'newcomers',category:params.get('category')||'',university:params.get('university')||'',eligibility:params.get('eligibility')||params.get('claimant')||'',search:params.get('q')||'',expanded:false};
+// Preserve old newcomer/asylum eligibility deep links.
+if(params.get('claimant')&&state.audience==='newcomers')state.audience='claimants';
+let records=[], categories=[], universities=[], limit=12;
+const order=(a,b)=>(Number(a.order)||999)-(Number(b.order)||999);
+const isUni=r=>r.organization_type==='university';
+const eligible=r=>status(state.audience==='students'?r.student_eligibility:r.asylum_eligibility);
+const hasElig=()=>['students','claimants'].includes(state.audience);
+const catLabel=id=>{const c=categories.find(x=>x.id===id);return c?localized(c,'label'):id;};
+const uniLabel=id=>{const u=universities.find(x=>x.id===id);return u?localized(u,'label'):id;};
+function base(r){
+ if(state.audience==='newcomers'&&isUni(r))return false;
+ if(state.audience==='claimants'&&isUni(r))return false;
+ if(state.audience==='students'&&isUni(r)&&state.university&&r.university!==state.university)return false;
+ if(hasElig()&&state.eligibility&&eligible(r)!==state.eligibility)return false;
+ if(hasElig()&&!state.eligibility&&eligible(r)==='no')return false;
+ const q=normalize(state.search).trim();
+ const hay=normalize([r.name,r.name_fr,r.name_en,r.name_fa,r.description_fr,r.description_en,r.description_fa,r.university,r.area_fr,r.area_en,r.area_fa,r.target_group_fr,r.source_note_fr,r.original_category_fr,...codes(r).map(catLabel)].join(' '));
+ return !q||q.split(/\s+/).every(x=>hay.includes(x));
+}
+function filtered(){return records.filter(r=>base(r)&&(!state.category||codes(r).includes(state.category))).sort((a,b)=>{if(isUni(a)!==isUni(b))return isUni(a)?-1:1;const rank={yes:0,conditional:1,unknown:2,no:3};if(hasElig()&&rank[eligible(a)]!==rank[eligible(b)])return rank[eligible(a)]-rank[eligible(b)];return localized(a,'name').localeCompare(localized(b,'name'),lang);});}
+function panel(title){return add(el('section','rf-panel'),el('h2','',title));}
+function selectedButton(label,selected,fn,cls='rf-choice'){const b=button(label,cls,fn);b.setAttribute('aria-pressed',String(selected));return b;}
+const audiencePanel=panel(t.audience), audiences=el('div','rf-audiences'), audienceNote=el('p','rf-note');add(audiencePanel,audiences,audienceNote);
+const uniPanel=panel(t.selectuni), uniChoices=el('div','rf-universities');add(uniPanel,uniChoices,el('p','rf-note',t.unifoot));
+const needPanel=panel(t.need), tiles=el('div','rf-categories'), more=button(t.more,'rf-reset',()=>{state.expanded=!state.expanded;renderTiles();});add(needPanel,tiles,more);
+const filters=panel(t.filters), fields=el('div','rf-fields');
+function field(title,control){const label=el('label','rf-field');add(label,el('span','',title),control);return label;}
+const search=el('input');search.type='search';search.placeholder=t.searchph;search.value=state.search;search.autocomplete='off';search.addEventListener('input',()=>{state.search=search.value;change();});
+const elig=el('select');for(const k of ['','yes','conditional','unknown','no']){const opt=el('option','',k?t[k]:t.allstatus);opt.value=k;elig.append(opt);}elig.addEventListener('change',()=>{state.eligibility=elig.value;change();});const eligField=field(t.eligibility,elig);add(fields,field(t.search,search),eligField);filters.append(fields);
+const resultsPanel=el('section','rf-results-panel'), toolbar=el('div','rf-toolbar'), resultTitle=el('h2','',t.results), count=el('p','rf-note');count.setAttribute('aria-live','polite');const reset=button(t.reset,'rf-reset',()=>{Object.assign(state,{category:'',university:'',eligibility:'',search:'',expanded:false});search.value='';change();});add(toolbar,add(el('div'),resultTitle,count),reset);const results=el('div','rf-results'), showMore=button(t.showmore,'rf-reset',()=>{limit+=12;renderResults();});add(resultsPanel,toolbar,el('p','rf-warning',t.warning),results,showMore);
+mount.replaceChildren(audiencePanel,uniPanel,needPanel,filters,resultsPanel);
+function renderAudiences(){audiences.replaceChildren();for(const [k,i] of [['newcomers','🧭'],['students','🎓'],['claimants','🤝'],['all','▦']]){const b=selectedButton('',state.audience===k,()=>{state.audience=k;state.university='';state.eligibility='';state.category='';change();});const icon=el('span','rf-icon',i);icon.setAttribute('aria-hidden','true');add(b,icon,el('strong','',t[k]));audiences.append(b);}audienceNote.textContent=t[{newcomers:'newnote',students:'studentnote',claimants:'claimantnote',all:'allnote'}[state.audience]];}
+function renderUniversities(){uniPanel.hidden=state.audience!=='students';uniChoices.replaceChildren();for(const u of [{id:'',label_en:t.alluni,label_fr:t.alluni,label_fa:t.alluni},...universities]){const n=records.filter(r=>isUni(r)&&(!u.id||r.university===u.id)).length;if(!n&&u.id)continue;const b=selectedButton(localized(u,'label'),state.university===u.id,()=>{state.university=u.id;change();});b.append(el('small','',`${n} ${t.count}`));uniChoices.append(b);}}
+function renderTiles(){const candidates=records.filter(base);const options=[{id:'',label_en:t.allcat,label_fr:t.allcat,label_fa:t.allcat,icon:'▦'},...categories].map(c=>({c,n:c.id?candidates.filter(r=>codes(r).includes(c.id)).length:candidates.length})).filter(x=>!x.c.id||x.n||x.c.id===state.category);const visible=state.expanded?options:options.filter((x,i)=>i<10||x.c.id===state.category);tiles.replaceChildren();for(const {c,n} of visible){const b=selectedButton('',state.category===c.id,()=>{state.category=c.id;change();},'rf-tile');const i=el('span','rf-icon',c.icon||'•');i.setAttribute('aria-hidden','true');add(b,i,el('strong','',localized(c,'label')),el('small','',`${n} ${t.count}`));tiles.append(b);}more.hidden=options.length<=10;more.textContent=state.expanded?t.less:t.more;more.setAttribute('aria-expanded',String(state.expanded));}
+function eligibilityLine(label,value){const row=el('div','rf-elig-row');return add(row,el('span','',label),el('strong','rf-status rf-'+status(value),t[status(value)]));}
+function contactLinks(r,actions){const email=r.email||((r.contact||'').includes('@')?r.contact:'');if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))actions.append(link(t.email,'mailto:'+email,'rf-secondary'));const phone=r.phone||(!email?r.contact:'');if(phone&&phone!=='—'){const match=phone.match(/(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}|^211$/);if(match)actions.append(link(match[0],'tel:'+match[0].replace(/[^\d+]/g,''),'rf-secondary'));else actions.append(el('span','rf-note',phone));}}
+function card(r){const a=el('article','rf-card'), title=el('h3','',localized(r,'name'));title.dir='auto';const area=localized(r,'area'), meta=el('p','rf-meta',[isUni(r)?uniLabel(r.university):t.community,area].filter(Boolean).join(' · '));meta.dir='auto';add(a,meta,title);const description=el('p','',localized(r,'description'));description.dir='auto';a.append(description);const tags=el('div','rf-tags');for(const k of codes(r))tags.append(el('span','rf-tag',catLabel(k)));a.append(tags);const e=el('div','rf-elig');if(state.audience==='students')e.append(eligibilityLine(t.studentelig,r.student_eligibility));else if(state.audience==='claimants')e.append(eligibilityLine(t.asylumelig,r.asylum_eligibility));else add(e,eligibilityLine(t.studentelig,r.student_eligibility),eligibilityLine(t.asylumelig,r.asylum_eligibility));a.append(e);
+ const actions=el('div','rf-actions'), url=CSV.https(r.website_url);if(url)actions.append(link(t.site,url,'rf-primary'));contactLinks(r,actions);a.append(actions);
+ const details=el('details','rf-details');details.append(el('summary','',t.details));const list=el('dl','rf-detail-list');
+ const fields=[[t.target,'target_group'],[t.cost,'cost_note'],[t.studentelig,'original_eligibility_student'],[t.asylumelig,'original_eligibility_asylum'],[t.notes,'source_note']];for(const [label,key] of fields){const val=localized(r,key);if(!val)continue;const dt=el('dt','',label),dd=el('dd','',val);dd.dir='auto';if(lang!=='fr'&&!r[key+'_'+lang]&&r[key+'_fr']){dd.lang='fr';dt.append(el('small','rf-note',' · '+t.french));}add(list,dt,dd);}if(r.source_period)add(list,el('dt','',t.period),el('dd','',r.source_period));details.append(list);const source=CSV.https(r.verification_url);if(source)details.append(link(t.source,source));if(list.children.length||source)a.append(details);return a;}
+function renderResults(){const rows=filtered();count.textContent=`${rows.length} ${t.count}`;results.replaceChildren();if(!rows.length)results.append(el('p','rf-empty',t.noresults));let previous='';for(const r of rows.slice(0,limit)){const group=isUni(r)?t.campus:t.offcampus;if(group!==previous){results.append(el('h3','rf-group',group));previous=group;}results.append(card(r));}showMore.hidden=rows.length<=limit;}
+function change(){limit=12;eligField.hidden=!hasElig();elig.value=state.eligibility;renderAudiences();renderUniversities();renderTiles();renderResults();const p=new URLSearchParams();if(state.audience!=='newcomers')p.set('audience',state.audience);for(const [key,val] of [['category',state.category],['university',state.university],['eligibility',state.eligibility],['q',state.search]])if(val)p.set(key,val);history.replaceState(null,'',location.pathname+(p.size?'?'+p.toString():'')+location.hash);}
+async function readLocal(path){const r=await fetch(root+path,{cache:'no-store'});if(!r.ok)throw Error(path);return CSV.parse(await r.text());}
+async function init(){if(!CSV)throw Error('Shared CSV reader missing');const [raw,c,u]=await Promise.all([CSV.load(root,'config/resource-directory-source.json','data/didar-resources.csv'),readLocal('data/resource-categories.csv'),readLocal('data/resource-universities.csv')]);const seen=new Map();for(const r of raw){if(!r.id)continue; // First complete record wins; conflicting duplicate IDs need editorial review.
+ if(seen.has(r.id)){console.warn('Duplicate resource ID:',r.id);continue;}seen.set(r.id,r);}
+ records=[...seen.values()].filter(r=>CSV.published(r.published)&&['community','university'].includes(r.organization_type));categories=c.filter(x=>x.id).sort(order);universities=u.filter(x=>x.id).sort(order);
+ for(const id of new Set(records.flatMap(codes)))if(!categories.some(x=>x.id===id))categories.push({id,label_en:id,label_fr:id,label_fa:id,icon:'•'});
+ for(const id of new Set(records.filter(isUni).map(r=>r.university).filter(Boolean)))if(!universities.some(x=>x.id===id))universities.push({id,label_en:id,label_fr:id,label_fa:id});
+ if(!categories.some(x=>x.id===state.category))state.category='';if(!universities.some(x=>x.id===state.university)||state.audience!=='students')state.university='';if(!['yes','conditional','unknown','no'].includes(state.eligibility)||!hasElig())state.eligibility='';change();}
+init().catch(err=>{console.error(err);mount.replaceChildren(el('p','rf-warning',t.loaderror));});
 })();

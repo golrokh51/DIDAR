@@ -1,0 +1,21 @@
+id,label_en,label_fr,label_fa,icon,order
+housing,Housing & essential needs,Logement et besoins essentiels,مسکن و نیازهای ضروری,🏠,1
+legal,Legal help & rights,Aide juridique et droits,کمک حقوقی و حقوق فردی,⚖,2
+employment,Employment & training,Emploi et formation,اشتغال و آموزش حرفه‌ای,💼,3
+language,Learning French & languages,Francisation et langues,آموزش فرانسه و زبان,💬,4
+health,Health & well-being,Santé et bien-être,سلامت و بهزیستی,♡,5
+financial,Financial aid & scholarships,Aide financière et bourses,کمک مالی و بورسیه,＄,6
+immigration,Immigration & asylum,Immigration et asile,مهاجرت و پناهندگی,🧭,7
+academic,University & academic support,Études et vie universitaire,پشتیبانی تحصیلی و دانشگاهی,🎓,8
+safety,Safety & violence support,Sécurité et soutien face aux violences,امنیت و حمایت در برابر خشونت,🛡,9
+community,Community & connections,Communauté et liens sociaux,جامعه و ارتباطات اجتماعی,🤝,10
+settlement,Settling in Québec,Accueil et intégration,استقرار و سازگاری در کبک,📍,11
+digital,Digital assistance,Soutien numérique,پشتیبانی دیجیتال,💻,12
+women,Women's support,Soutien aux femmes,حمایت از زنان,♀,13
+lgbtq,LGBTQIA+ support,Soutien LGBTQIA+,حمایت از افراد LGBTQIA+,🌈,14
+food,Food assistance,Aide alimentaire,کمک غذایی,🍎,15
+essential_needs,Essential supplies,Biens essentiels,وسایل ضروری,📦,16
+tax,Tax assistance,Aide fiscale,کمک مالیاتی,▤,17
+family,Family & childcare,Famille et garde d’enfants,خانواده و نگهداری کودک,👪,18
+administrative,Administrative assistance,Aide administrative,کمک امور اداری,▣,19
+referrals,Information & referrals,Information et orientation,اطلاعات و ارجاع,↗,20
