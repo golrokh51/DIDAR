@@ -340,6 +340,11 @@
       "en": "en/services/nonprofit-digital/",
       "fa": "fa/services/nonprofit-digital/"
     },
+    "services_web_design": {
+      "fr": "services/web-design/",
+      "en": "en/services/web-design/",
+      "fa": "fa/services/web-design/"
+    },
     "services_creative_support": {
       "fr": "services/creative-support/",
       "en": "en/services/creative-support/",
