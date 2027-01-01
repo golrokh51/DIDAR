@@ -32,12 +32,16 @@
         "page": "home"
       },
       {
-        "label": "Our Story",
-        "page": "story"
+        "label": "Support",
+        "page": "services_community"
       },
       {
-        "label": "Projects",
-        "page": "projects"
+        "label": "Courses",
+        "page": "services_courses"
+      },
+      {
+        "label": "Resources",
+        "page": "resources"
       },
       {
         "label": "Activities",
@@ -48,16 +52,24 @@
         "page": "services"
       },
       {
-        "label": "Events",
-        "page": "events"
-      },
-      {
-        "label": "Committees",
-        "page": "committees"
-      },
-      {
-        "label": "Community",
+        "label": "Discover DIDAR",
         "children": [
+          {
+            "label": "Our Story",
+            "page": "story"
+          },
+          {
+            "label": "Projects",
+            "page": "projects"
+          },
+          {
+            "label": "Events",
+            "page": "events"
+          },
+          {
+            "label": "Committees",
+            "page": "committees"
+          },
           {
             "label": "Our Team",
             "page": "team"
@@ -89,10 +101,6 @@
           {
             "label": "Community Moments",
             "page": "moments"
-          },
-          {
-            "label": "Resources for newcomers & students",
-            "page": "resources"
           }
         ]
       },
@@ -111,12 +119,16 @@
         "page": "home"
       },
       {
-        "label": "Notre histoire",
-        "page": "story"
+        "label": "Soutien",
+        "page": "services_community"
       },
       {
-        "label": "Projets",
-        "page": "projects"
+        "label": "Cours",
+        "page": "services_courses"
+      },
+      {
+        "label": "Ressources",
+        "page": "resources"
       },
       {
         "label": "Activités",
@@ -127,12 +139,20 @@
         "page": "services"
       },
       {
-        "label": "Événements",
-        "page": "events"
-      },
-      {
-        "label": "Communauté",
+        "label": "Découvrir DIDAR",
         "children": [
+          {
+            "label": "Notre histoire",
+            "page": "story"
+          },
+          {
+            "label": "Projets",
+            "page": "projects"
+          },
+          {
+            "label": "Événements",
+            "page": "events"
+          },
           {
             "label": "Notre équipe",
             "page": "team"
@@ -156,10 +176,6 @@
           {
             "label": "À Montréal",
             "page": "cityguide"
-          },
-          {
-            "label": "Ressources pour nouveaux arrivants et étudiants",
-            "page": "resources"
           }
         ]
       },
@@ -178,12 +194,16 @@
         "page": "home"
       },
       {
-        "label": "داستان ما",
-        "page": "story"
+        "label": "حمایت اجتماعی",
+        "page": "services_community"
       },
       {
-        "label": "پروژه‌ها",
-        "page": "projects"
+        "label": "دوره‌ها",
+        "page": "services_courses"
+      },
+      {
+        "label": "منابع",
+        "page": "resources"
       },
       {
         "label": "فعالیت‌ها",
@@ -194,12 +214,20 @@
         "page": "services"
       },
       {
-        "label": "رویدادها",
-        "page": "events"
-      },
-      {
-        "label": "جامعه",
+        "label": "آشنایی با دیدار",
         "children": [
+          {
+            "label": "داستان ما",
+            "page": "story"
+          },
+          {
+            "label": "پروژه‌ها",
+            "page": "projects"
+          },
+          {
+            "label": "رویدادها",
+            "page": "events"
+          },
           {
             "label": "تیم ما",
             "page": "team"
@@ -223,10 +251,6 @@
           {
             "label": "در مونترآل",
             "page": "cityguide"
-          },
-          {
-            "label": "منابع تازه‌واردان و دانشجویان",
-            "page": "resources"
           }
         ]
       },
